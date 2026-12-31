@@ -181,6 +181,18 @@
       ]
     },
     {
+      "description": "A person looks first: the tests of these repositories do not cover the packages that are updated, and no check is required for a merge. Draft, so that nothing merges them on its own.",
+      "matchRepositories": [
+        "jrjohn/arcana-skills",
+        "jrjohn/arcana-devops"
+      ],
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": false,
+      "draftPR": true
+    },
+    {
       "description": "Every dependency update is fix(deps), so each merge cuts a release. Must be the LAST rule: config:recommended's :semanticPrefixFixDepsChoreOthers packageRules set chore for most deps and override the top-level semanticCommitType (2026-09-02 #4 never took effect: 19 of 20 PRs after it were still chore(deps)).",
       "matchPackagePatterns": [
         ".*"
