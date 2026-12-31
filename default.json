@@ -89,10 +89,13 @@
       ]
     },
     {
-      "description": "One pull request a week with the patch and minor updates of a repository, because every single pull request costs a full build before and after the merge. It opens on Sunday evening; the repositories below have an evening of their own. updateNotScheduled=false: an open bundle does not get new versions every day, each of them would restart its build. The limits are 0 so that waiting majors cannot block the bundle. Security updates (osvVulnerabilityAlerts) ignore group, schedule and limits. Majors keep their own pull requests.",
+      "description": "One pull request a week with the patch and minor updates of a repository, because every single pull request costs a full build before and after the merge. It opens on Sunday evening; the repositories below have an evening of their own. updateNotScheduled=false: an open bundle does not get new versions every day, each of them would restart its build. The limits are 0 so that waiting majors cannot block the bundle. Security updates (osvVulnerabilityAlerts) ignore group, schedule and limits. Majors keep their own pull requests. kogito-bom stays alone: its updates need approval, and one such member makes the whole bundle wait for approval.",
       "matchUpdateTypes": [
         "patch",
         "minor"
+      ],
+      "matchPackageNames": [
+        "!org.kie.kogito:kogito-bom"
       ],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch",
@@ -105,13 +108,22 @@
       "prHourlyLimit": 0
     },
     {
-      "description": "A minor step of a 0.x version may break the API, so these have a bundle of their own: when it is red, the compatible updates still get in. The arch-qube pin stays in the first bundle.",
+      "description": "A minor step of a 0.x version may break the API, so these have a bundle of their own: when it is red, the compatible updates still get in.",
       "matchUpdateTypes": [
         "minor"
       ],
       "matchCurrentVersion": "/^[v^~=]*0\\./",
-      "matchPackageNames": [
-        "!jrjohn/arcana-arch-qube"
+      "groupName": "0.x dependencies (minor)",
+      "groupSlug": "zero-minor"
+    },
+    {
+      "description": "The arch-qube pin goes with the second bundle, patches too: a new rule may find a real violation and make the build red, and that must not hold back the compatible updates.",
+      "matchDepNames": [
+        "jrjohn/arcana-arch-qube"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
       ],
       "groupName": "0.x dependencies (minor)",
       "groupSlug": "zero-minor"
